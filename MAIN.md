@@ -59,7 +59,7 @@ function moveto(e){
 ```
 
 > - **총 네 개의 여행지 중 "제주도" 입니다.**
-> - `Link` 를 활용하여 일정만들기 버튼을 클릭하면 `Jeju`페이지로 넘어가도록 구현했습니다. 
+> - **`Link` 를 활용하여 일정만들기 버튼을 클릭하면 `Jeju`페이지로 넘어가도록 구현했습니다.**
 <br/>
  
 ## 싱가포르
@@ -68,7 +68,7 @@ function moveto(e){
 <Link to="/map/Singapore"><button>일정만들기</button></Link>
 ```
 > - **총 네 개의 여행지 중 "싱가포르" 입니다.**
-> - `Link` 를 활용하여 일정만들기 버튼을 클릭하면 `/map/Singapore`페이지로 넘어가도록 구현했습니다. 
+> - **`Link` 를 활용하여 일정만들기 버튼을 클릭하면 `/map/Singapore`페이지로 넘어가도록 구현했습니다.**
 <br/>
  
 ## 하얼빈
@@ -77,7 +77,7 @@ function moveto(e){
 <Link to="/map/Harbin"><button>일정만들기</button></Link>
 ```
 > - **총 네 개의 여행지 중 "하얼빈" 입니다.**
-> - `Link` 를 활용하여 일정만들기 버튼을 클릭하면 `/map/Harbin`페이지로 넘어가도록 구현했습니다. 
+> - **`Link` 를 활용하여 일정만들기 버튼을 클릭하면 `/map/Harbin`페이지로 넘어가도록 구현했습니다.** 
 <br/>
  
 ## 캐나다
@@ -86,7 +86,7 @@ function moveto(e){
 <Link to="/map/Vancouver"><button>일정만들기</button></Link>
 ```
 > - **총 네 개의 여행지 중 "밴쿠버" 입니다.**
-> - `Link` 를 활용하여 일정만들기 버튼을 클릭하면 `/map/Vancouver`페이지로 넘어가도록 구현했습니다. 
+> - **`Link` 를 활용하여 일정만들기 버튼을 클릭하면 `/map/Vancouver`페이지로 넘어가도록 구현했습니다.** 
 <br/>
 
 ---
