@@ -168,6 +168,24 @@ if(check1.checked&&check2.checked&&check3.checked==true)
  
 ### 데이터베이스에 등록된 이메일 확인
 ![비밀번호 찾기 이메일 입력](https://github.com/hanyoko/THENADLEE/assets/119985173/1f95717d-1a34-49c6-a67f-dc69b3fb2ade)
+
+```js
+[FindPass.js]
+
+...
+    const onSubmit = (e) =>{
+        e.preventDefault();
+        axios.post(`${API_URL}/findPass`,findPassdata)
+        .then(res=>{
+            alert("이메일이 확인되었습니다.")
+            setIdinfo(res.data)
+            dispatch(setId(res.data))
+        })
+        .catch(e=>{console.log(e)})   
+    }
+...
+
+```
 > - **데이터베이스에 등록된 이메일이 확인된다면, 비밀번호 변경화면으로 넘어갑니다.**
 <br/>
  
@@ -193,7 +211,36 @@ if(check1.checked&&check2.checked&&check3.checked==true)
  
 ### 비밀번호 변경 완료
 ![비밀번호 변경 완료](https://github.com/hanyoko/THENADLEE/assets/119985173/880faf9b-1e69-4a22-882f-28673f3e4519)
+
+```js
+[UpdatePass.js]
+
+...
+ const onSubmit = (e) => {
+        //axios.put은 리소스 전체를 patch는 일부를 업데이트 할수있게 해준다.
+        e.preventDefault();
+        if(formData.m_pass==formData.m_passch){
+            axios.patch(`${API_URL}/updatePass`,formData)
+            .then(res=>{
+                if(res.data){
+                    alert('패스워드가 변경되었습니다.');
+                    navigate('/login')
+                }
+            })
+            .catch(e=>{
+                console.log(e)
+            })
+        }else{
+            console.log(formData.m_pass)
+            console.log(formData.m_passch)
+            alert('비밀번호가 일치하지 않습니다.')
+        }
+    }
+...
+
+```
 > - **설정해둔 조건에 맞게 입력하면 "패스워드가 변경되었습니다." 라는 알림창과 함께 비밀번호 변경이 완료됩니다**
+> - **변경된 비밀번호를 데이터베이스에 새롭게 저장해줍니다.**
 <br/>
  
 ### 비밀번호 변경 후 로그인
