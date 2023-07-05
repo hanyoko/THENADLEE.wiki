@@ -133,14 +133,37 @@ function moveto(e){
  
 ## 회원가입
 ![회원가입](https://github.com/hanyoko/THENADLEE/assets/119985173/81c90cad-7010-4654-8fff-d8f6141bef87)
+
+```js
+[JoinPage.js]
+
+const [formData,setFormData]=useState({
+        m_name:"",
+        m_pass:"",
+        m_passch:"",
+        m_nickname:"",
+        m_email:"",
+        m_phone:"",
+        m_address1:"",
+        m_address2:"",
+
+    });
+
+const check1=document.querySelector("#userAgeChecked");
+const check2=document.querySelector("#userPolicyChecked");
+const check3=document.querySelector("#userAgreementsChecked");
+
+if(check1.checked&&check2.checked&&check3.checked==true)
+```
+
 > - **아이디가 없다면 회원가입을 통해 생성할 수 있습니다.**
+>- **입력하는 개인정보 값을 `useState`에 담아 상태관리를 합니다.**
 > - **개인정보를 작성한 후에 3가지의 동의 항목에 체크를 해야 회원가입이 가능합니다.**
 <br/>
  
 ## 비밀번호 찾기
 ![비밀번호 찾기](https://github.com/hanyoko/THENADLEE/assets/119985173/c45490ed-99e0-4b9a-9138-156e3bf04e29)
 > - **비밀번호를 잊었을 때 변경할 수 있도록 만들었습니다.**
-> - ****
 <br/>
  
 ### 데이터베이스에 등록된 이메일 확인
