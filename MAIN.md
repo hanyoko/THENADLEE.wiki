@@ -184,6 +184,7 @@ function moveto(e){
 <br/>
  
 ## 로그인 성공 console
-![로그인 성공 console](https://github.com/hanyoko/THENADLEE/assets/119985173/81154a21-d4e8-40b6-8d2b-8ce502b81612)
-> - ****
-
+![로그인 성공 console](https://github.com/hanyoko/THENADLEE/assets/119985173/ecc36096-4f5f-4ce3-824a-63d1bcaa915f)
+> - **변경된 비밀번호의 console과 변경된 비밀번호로 로그인이 된 console 입니다.**
+<br/>
+ 
