@@ -45,9 +45,10 @@ function moveto(e){
 > - **프로젝트의 취지인 여행 일정 플래너에 맞게 원하는 여행지를 설정하고, 여행지의 유명한 장소를 선택한 후에 일정을 생성 및 저장할 수 있습니다.**
 <br/>
  
-## 장소 선택
-![장소 선택](https://github.com/hanyoko/THENADLEE/assets/119985173/c7cbbda6-96e7-4e1b-9f95-28c5b183772d)
-> - ****
+---
+<br/>
+ 
+# 여행지
 <br/>
  
 ## 제주도
@@ -69,7 +70,13 @@ function moveto(e){
 ![캐나다](https://github.com/hanyoko/THENADLEE/assets/119985173/4c955c44-9d39-477b-95db-f4984a89ff04)
 > - **총 네 개의 여행지 중 "밴쿠버" 입니다.**
 <br/>
- 
+
+---
+<br/>
+
+# 이용 방법
+<br/>
+  
 ## 여행지 선택
 ![여행지 선택](https://github.com/hanyoko/THENADLEE/assets/119985173/ee1985bb-692c-4258-82c5-d864d88e2920)
 > - **첫번째, 사용자가 원하는 여행지를 선택하게 됩니다,**
