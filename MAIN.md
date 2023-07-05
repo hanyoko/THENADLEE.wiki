@@ -53,22 +53,40 @@ function moveto(e){
  
 ## 제주도
 ![제주도](https://github.com/hanyoko/THENADLEE/assets/119985173/1a8d302d-19e0-480a-aebc-10a550c57e59)
+
+```js
+<Link to="/map/Jeju"><button>일정만들기</button></Link>
+```
+
 > - **총 네 개의 여행지 중 "제주도" 입니다.**
+> - `Link` 를 활용하여 일정만들기 버튼을 클릭하면 `Jeju`페이지로 넘어가도록 구현했습니다. 
 <br/>
  
 ## 싱가포르
 ![싱가포르](https://github.com/hanyoko/THENADLEE/assets/119985173/81fb4685-b4f6-40ff-8312-28f4a8b7a632)
+```js
+<Link to="/map/Singapore"><button>일정만들기</button></Link>
+```
 > - **총 네 개의 여행지 중 "싱가포르" 입니다.**
+> - `Link` 를 활용하여 일정만들기 버튼을 클릭하면 `/map/Singapore`페이지로 넘어가도록 구현했습니다. 
 <br/>
  
 ## 하얼빈
 ![하얼빈](https://github.com/hanyoko/THENADLEE/assets/119985173/9cff7a54-2874-44dc-8325-33699f12aeb8)
+```js
+<Link to="/map/Harbin"><button>일정만들기</button></Link>
+```
 > - **총 네 개의 여행지 중 "하얼빈" 입니다.**
+> - `Link` 를 활용하여 일정만들기 버튼을 클릭하면 `/map/Harbin`페이지로 넘어가도록 구현했습니다. 
 <br/>
  
 ## 캐나다
 ![캐나다](https://github.com/hanyoko/THENADLEE/assets/119985173/4c955c44-9d39-477b-95db-f4984a89ff04)
+```js
+<Link to="/map/Vancouver"><button>일정만들기</button></Link>
+```
 > - **총 네 개의 여행지 중 "밴쿠버" 입니다.**
+> - `Link` 를 활용하여 일정만들기 버튼을 클릭하면 `/map/Vancouver`페이지로 넘어가도록 구현했습니다. 
 <br/>
 
 ---
