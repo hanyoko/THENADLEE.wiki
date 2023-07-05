@@ -250,7 +250,34 @@ if(check1.checked&&check2.checked&&check3.checked==true)
  
 ## 로그인 상태
 ![로그인 상태](https://github.com/hanyoko/THENADLEE/assets/119985173/54ace903-12a2-4066-b62e-d6c91c0abf11)
+```js
+[Header.js]
+
+...
+function Header({moveto}){
+    const isLogin=useSelector(state=>state.logincheck.isLogin);
+    const username=getCookie("username");
+    const dispatch =useDispatch();
+    const logoutClick = () =>{
+        removeCookie('username');
+        removeCookie('useremail');
+        dispatch(setLogout());
+        alert("로그아웃 되었습니다.")
+    }
+    useEffect(()=>{
+        if(username){
+            dispatch(setLogin());
+        }
+    },[])
+...
+
+...
+{ isLogin? <a href="#"onClick={logoutClick}><li>로그아웃</li></a>:<Link to="/login"><li>로그인</li></Link>}
+...
+
+```
 > - **로그인 상태에서는 로그아웃으로 변경되어 있는 것을 확인할 수 있습니다.**
+> - **로그인이 상태관리에 담겨있지 않을 때는 로그인 버튼으로 변경됩니다.**
 <br/>
  
 ## 로그인 성공 console
