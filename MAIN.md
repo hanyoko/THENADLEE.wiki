@@ -100,6 +100,12 @@ function moveto(e){
 > - **네번째, 완성된 일정을 일정 생성 버튼을 눌러 저장하고, 함께 힐링하는 시간을 가져봅니다.**
 <br/>
  
+---
+<br/>
+ 
+# LOG IN
+<br/>
+ 
 ## 로그인
 ![로그인](https://github.com/hanyoko/THENADLEE/assets/119985173/4c30c52b-b46b-4f27-8c51-d19c6da77dbb)
 > - **The 나들이의 로그인 화면입니다.**
