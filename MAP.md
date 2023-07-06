@@ -181,7 +181,7 @@ const MultiButton = ({setBlog,setRecommend}) => {
 ```
 > - `{places}` 를 `useParams()`에 담는 변수로 설정하고 선택된 값에 맞는 값을 데이터베이스에서 가져옵니다.
 > - DB에 담긴 Jeju / Singapore / Harbin / Vancouver 중, 각 값에 맞는 **lag / lng(좌표값)**, **zoom**, **한국어 나라이름**, **블로그** 그리고 **여행 Tip**이 지도에 나타나도록 구현했습니다.
-> - [Map.js]에서 `useState()` 에 blog와 recommend를 `useState(false)` 상태관리에 담아주고, 배열이나 객체의 속성을 해체하여 그 값을 개별 변수로 담을수 있게 하는 구조분해할당을 이용해서 [MultiControl.js]에서 setBlog와 setRecommend의 값을 가져옵니다. 그 값을 여행기(`setBlog(true)`)와 추천일정(`setRecommend(true)`)에 불러줍니다.
+> - [Map.js]에서 `useState()` 에 blog와 recommend를 `useState(false)` 상태관리에 담아주고, 배열이나 객체의 속성을 해체하여 그 값을 개별 변수로 담을수 있게 하는 구조분해할당을 이용해서 [MultiControl.js]에서 `setBlog`와 `setRecommend`의 값을 가져옵니다. 그 값을 여행기(`setBlog(true)`)와 추천일정(`setRecommend(true)`)에 불러줍니다.
 
 
 # 여행기
@@ -263,7 +263,7 @@ return (
 > - 그리고 정해진 날짜를 아래의 **장소전체삭제** 버튼 아래에 출력되도록 구현했습니다.
 <br/>
 
-_**아래 폴더를 열어, 각 여행 Tip을 확인해볼 수 있습니다.**_
+_**아래의 폴더를 열어, 각 월에 출력되는 여행 Tip을 확인해볼 수 있습니다.**_
 <details><summary>여행 Tip</summary>
 
 ## 여행 Tip 2
