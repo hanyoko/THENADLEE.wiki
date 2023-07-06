@@ -216,10 +216,54 @@ const Blogpopup = ({setBlog,place}) => {
 
 # 여행 Tip
 ![여행 팁 1](https://github.com/hanyoko/THENADLEE/assets/119985173/f37592f0-ec17-4601-8eb7-4d44ca4ade9f)
+
+```js
+
+...
+const [startDate, setStartDate] = useState(null);
+const [endDate,setEndDate] =useState(null);
+...
+
+
+...
+ //캘린더 날짜 상태관리
+     const [ dates , setDates ] = useState({
+        start:"",    
+        end: ""
+    })
+    //시작날짜와 끝날짜 셋
+    const hideDateDiv = (start,end) => {
+        if(start && end){
+           setDates({
+            start: start,
+            end: end
+           })
+        }else{
+            return;
+        }
+    }
+    const term = (dates.start && dates.end) ? <p name='start'>{dates.start}~{dates.end}</p>:<></>
+...
+
+...
+return (
+ .
+ .
+ .
+ {term}
+ .
+ .
+ .
+)
+...
+
+```
 > - `Calendar` 를 이용해서 여행 날짜를 정하면, 여행 일정 시기에 맞는 여행 Tip을 출력합니다.
+> - `Calendar API`를 사용해서 만들어진 달력을 활용해, 여행 시작 날짜와 여행이 끝나는 날짜를 `useState()` 상태 관리에 담아줍니다.
+> - 그리고 정해진 날짜를 아래의 **장소전체삭제** 버튼 아래에 출력되도록 구현했습니다.
 <br/>
 
-_**아래에서 각 여행 Tip을 확인해볼 수 있습니다.**_
+_**아래 폴더를 열어, 각 여행 Tip을 확인해볼 수 있습니다.**_
 <details><summary>여행 Tip</summary>
 
 ## 여행 Tip 2
@@ -242,12 +286,47 @@ _**아래에서 각 여행 Tip을 확인해볼 수 있습니다.**_
 
 </details>
 
-## 여행 Tip `console`
-![여행 팁 console](https://github.com/hanyoko/THENADLEE/assets/119985173/fc13cf3c-64b4-405b-a2a7-fa9be38bd670)
-
 ```js
 
+...
+const monthInfo =Number(dates.start.slice(5,7));
+...
+
+...
+let strArr = [];
+    for (let Key in data[0]) {
+        if(data[0].hasOwnProperty(Key)) {
+            strArr.push(data[0][Key]);
+        }
+    }
+
+const recommend = strArr.filter((str,index)=>index == monthInfo-1)
+...
+
+...
+{recommend.length > 0 && <MonthDesc recommenddesc={recommend}/>}
+...
+
+...
+const MonthDesc = ({recommenddesc}) => {
+    return (
+        <>
+            <div className='descdiv'>
+                <h4 className='titleh4'>여행 tip</h4>
+                <p>{recommenddesc}</p>
+            </div>
+        </>
+    );
+};
+...
+
 ```
+> - 빈 배열을 `strArr` 이라는 변수에 담아주고, `for 문`을 돌려서 출력된 값을 변수에 `push` 했습니다. 그리고 `recommend` 변수에 `filter` 된 값을 담아 여행기간의 값을 출력합니다.
+> - 만들어져있는 `Calendar`에서 선택된 여행 기간에 해당하는 값을 데이터베이스에서 가져와서 여행 Tip을 출력되도록 구현했습니다.
+
+### 여행 Tip `console`
+![여행 팁 console](https://github.com/hanyoko/THENADLEE/assets/119985173/fc13cf3c-64b4-405b-a2a7-fa9be38bd670)
+> - 서버 파일에서 서버가 작동 중일 때, 여행지의 여행기간을 선택하면 여행지에 담겨있는 여행 Tip 데이터베이스를 확인할 수 있는 `console` 창 입니다.
 <br/>
 
 ---
