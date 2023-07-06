@@ -285,6 +285,8 @@ _**아래의 폴더를 열어, 각 월에 출력되는 여행 Tip을 확인해�
 ![여행 팁 7](https://github.com/hanyoko/THENADLEE/assets/119985173/b0cdc916-ccac-41a8-b643-55e5ad60a7e9)
 
 </details>
+<br/>
+<br/>
 
 ```js
 
