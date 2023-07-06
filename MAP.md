@@ -1,4 +1,4 @@
-# 지도 구현
+# 지도 구현 - 수정 중
 <br/>
  
 # 각 여행지 별 메인 지도
@@ -44,7 +44,7 @@
 > - 위에서 설명한 params의 값에 맞는 데이터베이스에서 나라이름을 가져와 각 `div` 출력해줍니다.
 > - 
 
-## 날씨 나타내기
+## 오늘의 날씨 나타내기
 
 ```js
 [Weather.js]
@@ -84,6 +84,10 @@ function Weather({ setCold, cityname }) {
 > - 처음 작업했을 때는 `useEffect`를 사용하지 않고 코드를 짰는데 하루만에 `API`가 **OVER** 되어 `API 값`이 **차단되는 현상**이 생겼습니다.
 > - `API`의 특성상 횟수의 **제한**이 있기 때문에 **렌더링을 최소화** 하기 위해서 `useEffect()` 를 사용해 날씨 값을 담아주었고, 컴포넌트가 화면에 가장 처음 렌더링 될 때 한번만 실행시키기 위해 `deps` 위치에 **빈 배열**을 담아주었습니다 !
 
+## 오늘의 날짜 나타내기
+
+```js
+[Weather.js]
 
 ...
 // 날짜 가져오기
@@ -113,6 +117,18 @@ function Weather({ setCold, cityname }) {
     return `${day} ${date} ${month} ${year}`;
   };
 ...
+
+...
+<div className="locationBox"> 
+        <DateDiv> {dateBuilder(new Date())} </DateDiv>
+</div>
+...
+
+```
+> - 날짜를 나타내기 위해서 월(`months`) 변수에 배열을 담아 각 월을 담아주었습니다.
+> - 요일을 나타내기 위해서 요일(`days`) 변수에 배열을 담아 각 요일을 담아주었는데, 처음에는 Mon 부터 담았는데 제대로 출력이 되지 않았습니다. 다시 작업해보았는데 일요일(Sun)부터 담아주니 정상적으로 출력되었습니다 .. !
+> - `new Date()`를 이용해서 오늘의 날짜를 출력해줍니다.
+
 ## 추천 일정
 
 |[제주도]|[싱가포르]|
@@ -167,15 +183,6 @@ const MultiButton = ({setBlog,setRecommend}) => {
 > - DB에 담긴 Jeju / Singapore / Harbin / Vancouver 중, 각 값에 맞는 **lag / lng(좌표값)**, **zoom**, **한국어 나라이름**, **블로그** 그리고 **여행 Tip**이 지도에 나타나도록 구현했습니다.
 > - [Map.js]에서 `useState()` 에 blog와 recommend를 `useState(false)` 상태관리에 담아주고, 배열이나 객체의 속성을 해체하여 그 값을 개별 변수로 담을수 있게 하는 구조분해할당을 이용해서 [MultiControl.js]에서 setBlog와 setRecommend의 값을 가져옵니다. 그 값을 여행기(`setBlog(true)`)와 추천일정(`setRecommend(true)`)에 불러줍니다.
 
-## 추천 일정 추가 
-|[제주도]|[싱가포르]|
-|:--:|:--:|
-|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/5c540f80-12a2-40d6-967f-abfa52d28e01'>|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/5d555932-0a79-4a66-95dc-b2ac574ba2f1'>|
-
-|[하얼빈]|[밴쿠버]|
-|:--:|:--:|
-|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/7ed64061-85c6-49f5-a346-b7783248a0a6'>|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/71d3f85e-c8a4-474e-ab84-86a74aaff901'>|
-<br/>
 
 # 여행기
 
@@ -188,9 +195,31 @@ const MultiButton = ({setBlog,setRecommend}) => {
 ## 여행기 3
 ![여행기 3](https://github.com/hanyoko/THENADLEE/assets/119985173/de6d81d5-27af-4f4b-89e0-0df0f5c8ad69)
 
+```js
+
+...
+// 주소는 데이터베이스에서 받아올 예정 .
+const Blogpopup = ({setBlog,place}) => {
+    const [url,seturl] = useState(place.blog1)
+    function BlogPost(post){seturl(post)}
+...
+
+...
+~ onClick={()=>BlogPost(place.blog1)}> 
+                           // blog2, blog3
+...
+```
+> - `place` 의 값에 맞는 블로그의 주소를 데이터베이스에서 가져옵니다.
+> - 주소를 `useState` 로 상태관리를 해주면서 여행기를 열었을 때는 첫번째 블로그를 가져오도록 `useState(place.blog1)` 에 `[url, seturl]` 을 담았습니다.
+> - 각 여행지마다 총 3개의 블로그 주소를 데이터베이스에 담아두었고, 사진에서 볼 수 있듯이 **각 버튼을 클릭했을 때** 블로그가 변경되도록 `onClick` 에 blog1, 2, 3을 걸었습니다.
+<br/>
+
 # 여행 Tip
 ![여행 팁 1](https://github.com/hanyoko/THENADLEE/assets/119985173/f37592f0-ec17-4601-8eb7-4d44ca4ade9f)
+> - `Calendar` 를 이용해서 여행 날짜를 정하면, 여행 일정 시기에 맞는 여행 Tip을 출력합니다.
+<br/>
 
+_**아래에서 각 여행 Tip을 확인해볼 수 있습니다.**_
 <details><summary>여행 Tip</summary>
 
 ## 여행 Tip 2
@@ -215,6 +244,10 @@ const MultiButton = ({setBlog,setRecommend}) => {
 
 ## 여행 Tip `console`
 ![여행 팁 console](https://github.com/hanyoko/THENADLEE/assets/119985173/fc13cf3c-64b4-405b-a2a7-fa9be38bd670)
+
+```js
+
+```
 <br/>
 
 ---
@@ -222,6 +255,27 @@ const MultiButton = ({setBlog,setRecommend}) => {
 
 ## 관광지 추가
 ![관광지 추가](https://github.com/hanyoko/THENADLEE/assets/119985173/c906426f-6078-4c54-a9d9-ed738f7e228a)
+
+
+## 추천 일정 추가 
+|[제주도]|[싱가포르]|
+|:--:|:--:|
+|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/5c540f80-12a2-40d6-967f-abfa52d28e01'>|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/5d555932-0a79-4a66-95dc-b2ac574ba2f1'>|
+
+|[하얼빈]|[밴쿠버]|
+|:--:|:--:|
+|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/7ed64061-85c6-49f5-a346-b7783248a0a6'>|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/71d3f85e-c8a4-474e-ab84-86a74aaff901'>|
+<br/>
+
+```js
+
+...
+export async function recommendFetch(places){
+    const response = await axios.get(`${API_URL}/recommend/${places}`);
+    return response.data
+  }
+...
+```
 
 ## 구글 기본 설명창
 ![구글 기본 설명창](https://github.com/hanyoko/THENADLEE/assets/119985173/4366cf89-26b9-4af3-87eb-3d4a18cd1c26)
