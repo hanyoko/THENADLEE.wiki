@@ -1,19 +1,8 @@
 # 지도 구현
 <br/>
  
-# 여행지
+# 각 여행지 별 메인 지도
 <br/>
- 
-|[제주도]|[싱가포르]|
-|:--:|:--:|
-|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/3aee0378-fcae-46c9-b31f-dde11c4d71af'>|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/1068a042-dd28-48bf-ab1d-e9b328556f87'>|
-
-|[하얼빈]|[밴쿠버]|
-|:--:|:--:|
-|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/5cf22319-04ad-4e44-99c5-1cf0d57735b1'>|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/4c7809a5-d408-44ee-a41d-2800f6aeb844'>|
-<br/>
- 
-
 
 |[제주도]|[싱가포르]|
 |:--:|:--:|
@@ -22,56 +11,173 @@
 |[하얼빈]|[밴쿠버]|
 |:--:|:--:|
 |<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/5cf22319-04ad-4e44-99c5-1cf0d57735b1'>|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/4c7809a5-d408-44ee-a41d-2800f6aeb844'>|
+
+|[여행지 별 데이터베이스]|
+|:--:|
+|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/2b3e5f15-6194-437e-a608-95fbfef2ad08'>|
 <br/>
- 
+
+```js
+[App.js]
+...
+<Route path="/map/:places" element={<Map/>}/>
+...
+
+[FindPlace.js]
+...
+<Link to="/map/Jeju"><button>일정만들기</button></Link>
+...
+```
+> - URL 의 `params` 를 `:xxxxx` 의 형식으로 설정했습니다.
+> - `:places` 라는 `params` 가 생성되었고, 여행지를 선택했을 때 각 여행지의 `params` 를 `:places`에 담을 것입니다.
+<br/>
+
+## 여행지 이름 불러오기
+
+```js
+
+[LeftControlbar.js]
+...
+  <div id="korCityname">{place.kor_cityname}</div>
+  <div id="engCityname">{place.cityname}</div>
+...
+> - 위에서 설명한 params의 값에 맞는 데이터베이스에서 나라이름을 가져와 각 `div` 출력해줍니다.
+> - 
+
+## 날씨 나타내기
+
+```js
+[Weather.js]
+
+...
+function Weather({ setCold, cityname }) {
+
+  const url = `${api.base}weather?q=${cityname}&appid=${api.key}`;
+  const [weather, setWeather] = useState("");
+
+  // 날씨 가져오기
+  useEffect(()=>{
+        console.log(url)
+      axios.get(url).then((responseData) => {
+        const data = responseData.data;
+        setWeather({
+          id: data.weather[0].id,
+          temperature: data.main.temp,
+          main: data.weather[0].main,
+          loading: false,
+        });
+      });
+  },[])
+
+...
+
+...
+<div className="weatherBox">
+        <Temperature>{(weather.temperature - 273.15).toFixed(2)}℃</Temperature>
+        <h2>{weather.main}</h2>
+</div>
+...
+```
+> - 각 여행지의 현재 날씨를 출력하고 싶어서 `Weather API`를 사용했습니다.
+> - 여행지의 이름을 담아줘야 해서 `cityname` 데이터베이스에서 가져와 `API`에 담아주었습니다.
+> - 날씨를 나타낼 때, 렌더링되는 순간의 날씨를 출력하기 위해서 컴포넌트가 렌더링 될 때마다 특정 작업을 실행해주는 `useEffect()`를 사용했습니다.
+> - 처음 작업했을 때는 `useEffect`를 사용하지 않고 코드를 짰는데 하루만에 `API`가 **OVER** 되어 `API 값`이 **차단되는 현상**이 생겼습니다.
+> - `API`의 특성상 횟수의 **제한**이 있기 때문에 **렌더링을 최소화** 하기 위해서 `useEffect()` 를 사용해 날씨 값을 담아주었고, 컴포넌트가 화면에 가장 처음 렌더링 될 때 한번만 실행시키기 위해 `deps` 위치에 **빈 배열**을 담아주었습니다 !
 
 
+...
+// 날짜 가져오기
+  const dateBuilder = (d) => {
+    let months = [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+    ];
+    // sunday 먼저..!!
+    let days = ["Sun", "Mon", "Tue", "Wed", "Tur", "Fri", "Sat"];
 
+    let day = days[d.getDay()];
+    let month = months[d.getMonth()];
+    let year = d.getFullYear();
+    let date = d.getDate();
 
-## 제주도 - 지도
-![제주도 - 지도](https://github.com/hanyoko/THENADLEE/assets/119985173/3aee0378-fcae-46c9-b31f-dde11c4d71af)
+    return `${day} ${date} ${month} ${year}`;
+  };
+...
+## 추천 일정
 
-## 제주도 - 추천일정
-![제주도 - 추천일정](https://github.com/hanyoko/THENADLEE/assets/119985173/b2c0db12-cdb9-4cdb-aab3-3e4471f28d65)
+|[제주도]|[싱가포르]|
+|:--:|:--:|
+|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/b2c0db12-cdb9-4cdb-aab3-3e4471f28d65'>|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/324af89f-7c94-4a2b-ab04-7b06fe9cce48'>|
 
-## 제주도 추천일정 추가 및 여행 팁
-![제주도 추천일정 추가 및 여행 팁](https://github.com/hanyoko/THENADLEE/assets/119985173/5c540f80-12a2-40d6-967f-abfa52d28e01)
+|[하얼빈]|[밴쿠버]|
+|:--:|:--:|
+|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/87963db5-d409-44fd-9fc3-b21e761f765d'>|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/a01c8242-5e27-4782-93f7-4abb090e22c4'>|
+<br/>
 
-## 제주도 여행기
-![제주도 여행기](https://github.com/hanyoko/THENADLEE/assets/119985173/49936120-b193-4b1e-9b5c-9c1cdf4609e6)
+```js
+[Map.js]
 
-## 싱가포르 -  지도
-![싱가포르 -  지도](https://github.com/hanyoko/THENADLEE/assets/119985173/1068a042-dd28-48bf-ab1d-e9b328556f87)
+...
+const Map = () => {
+    html2canvas(document.querySelector(".map-container")).then(canvas=>{
+        document.querySelector(".map-container").appendChild(canvas);
+    })
+    const [blog,setBlog] = useState(false)
+    const [recommend,setRecommend] = useState(false)
+    const {places} = useParams()
+    const state = useAsync(()=>productFetch(places),[]);
+    const {loading,error,data} = state;
+    if (loading) return <div>로딩중</div>
+    if (error) return <div>에러발생</div>
+    if (!data) return null
+    const [place] = data;   
+    return (
+        <div style={{display:"flex"}} className="map">
+            <MultiButton setBlog={setBlog} setRecommend={setRecommend}/>
+            {blog && <Blogpopup setBlog={setBlog} place={place}/>}
+            {recommend && <Recommend setRecommend={setRecommend} place={place}/>}
+            <CreateSchedule place={place}/>
+        </div>
+    );
+};
+```
 
-## 싱가포르 - 추천일정
-![싱가포르 - 추천일정](https://github.com/hanyoko/THENADLEE/assets/119985173/324af89f-7c94-4a2b-ab04-7b06fe9cce48)
+```js
+[Multibutton.js]
+...
+const MultiButton = ({setBlog,setRecommend}) => {
+...
 
-## 싱가포르 - 추천일정 추가 및 여행 팁
-![싱가포르 - 추천일정 추가 및 여행 팁](https://github.com/hanyoko/THENADLEE/assets/119985173/5d555932-0a79-4a66-95dc-b2ac574ba2f1)
+...
+<a href='#' onClick={()=>setBlog(true)}>여행기</a>
+<a href='#' onClick={()=>setRecommend(true)}>추천일정</a>
+...
+```
+> - `{places}` 를 `useParams()`에 담는 변수로 설정하고 선택된 값에 맞는 값을 데이터베이스에서 가져옵니다.
+> - DB에 담긴 Jeju / Singapore / Harbin / Vancouver 중, 각 값에 맞는 **lag / lng(좌표값)**, **zoom**, **한국어 나라이름**, **블로그** 그리고 **여행 Tip**이 지도에 나타나도록 구현했습니다.
+> - [Map.js]에서 `useState()` 에 blog와 recommend를 `useState(false)` 상태관리에 담아주고, 배열이나 객체의 속성을 해체하여 그 값을 개별 변수로 담을수 있게 하는 구조분해할당을 이용해서 [MultiControl.js]에서 setBlog와 setRecommend의 값을 가져옵니다. 그 값을 여행기(`setBlog(true)`)와 추천일정(`setRecommend(true)`)에 불러줍니다.
 
-## 싱가포르 여행기
-![싱가포르 여행기](https://github.com/hanyoko/THENADLEE/assets/119985173/464b25f1-ad9b-4db5-892d-f26a06189b73)
+## 추천 일정 추가 
+|[제주도]|[싱가포르]|
+|:--:|:--:|
+|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/5c540f80-12a2-40d6-967f-abfa52d28e01'>|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/5d555932-0a79-4a66-95dc-b2ac574ba2f1'>|
 
-## 하얼빈 - 지도
-![하얼빈 - 지도](https://github.com/hanyoko/THENADLEE/assets/119985173/5cf22319-04ad-4e44-99c5-1cf0d57735b1)
+|[하얼빈]|[밴쿠버]|
+|:--:|:--:|
+|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/7ed64061-85c6-49f5-a346-b7783248a0a6'>|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/71d3f85e-c8a4-474e-ab84-86a74aaff901'>|
+<br/>
 
-## 하얼빈 - 추천일정 추가 및 여행 팁
-![하얼빈 - 추천일정 추가 및 여행 팁](https://github.com/hanyoko/THENADLEE/assets/119985173/7ed64061-85c6-49f5-a346-b7783248a0a6)
-
-## 하얼빈 - 추천일정
-![하얼빈 - 추천일정](https://github.com/hanyoko/THENADLEE/assets/119985173/87963db5-d409-44fd-9fc3-b21e761f765d)
-
-## 하얼빈 - 여행기
-![하얼빈 - 여행기](https://github.com/hanyoko/THENADLEE/assets/119985173/f9e23c71-6c40-4ef0-a83d-ee66efe8292d)
-
-## 밴쿠버 - 지도
-![밴쿠버 - 지도](https://github.com/hanyoko/THENADLEE/assets/119985173/4c7809a5-d408-44ee-a41d-2800f6aeb844)
-
-## 밴쿠버 - 추천일정
-![밴쿠버 - 추천일정](https://github.com/hanyoko/THENADLEE/assets/119985173/a01c8242-5e27-4782-93f7-4abb090e22c4)
-
-## 밴쿠버 - 추천일정 추가 및 여행 팁
-![밴쿠버 - 추천일정 추가 및 여행 팁](https://github.com/hanyoko/THENADLEE/assets/119985173/71d3f85e-c8a4-474e-ab84-86a74aaff901)
+# 여행기
 
 ## 여행기 1
 ![여행기 1](https://github.com/hanyoko/THENADLEE/assets/119985173/0331fbbf-b1c7-489c-8b2c-df13b68fa0de)
@@ -82,29 +188,37 @@
 ## 여행기 3
 ![여행기 3](https://github.com/hanyoko/THENADLEE/assets/119985173/de6d81d5-27af-4f4b-89e0-0df0f5c8ad69)
 
-## 여행 팁 1
+# 여행 Tip
 ![여행 팁 1](https://github.com/hanyoko/THENADLEE/assets/119985173/f37592f0-ec17-4601-8eb7-4d44ca4ade9f)
 
-## 여행 팁 2
+<details><summary>여행 Tip</summary>
+
+## 여행 Tip 2
 ![여행 팁 2](https://github.com/hanyoko/THENADLEE/assets/119985173/f8d3b518-cdf6-432d-9a26-960b6a420c46)
 
-## 여행 팁 3
+## 여행 Tip 3
 ![여행 팁 3](https://github.com/hanyoko/THENADLEE/assets/119985173/0b28623e-b460-4877-b916-13903475ae29)
 
-## 여행 팁 4
+## 여행 Tip 4
 ![여행 팁 4](https://github.com/hanyoko/THENADLEE/assets/119985173/32357a09-2afd-4cd2-bdb8-23982d818ffb)
 
-## 여행 팁 5
+## 여행 Tip 5
 ![여행 팁 5](https://github.com/hanyoko/THENADLEE/assets/119985173/7352599c-7dc9-4d20-88c1-79b446a68916)
 
-## 여행 팁 6
+## 여행 Tip 6
 ![여행 팁 6](https://github.com/hanyoko/THENADLEE/assets/119985173/4e9e7262-848d-4c30-93df-8a533cea908b)
 
-## 여행 팁 7
+## 여행 Tip 7
 ![여행 팁 7](https://github.com/hanyoko/THENADLEE/assets/119985173/b0cdc916-ccac-41a8-b643-55e5ad60a7e9)
 
-## 여행 팁 console
+</details>
+
+## 여행 Tip `console`
 ![여행 팁 console](https://github.com/hanyoko/THENADLEE/assets/119985173/fc13cf3c-64b4-405b-a2a7-fa9be38bd670)
+<br/>
+
+---
+<br/>
 
 ## 관광지 추가
 ![관광지 추가](https://github.com/hanyoko/THENADLEE/assets/119985173/c906426f-6078-4c54-a9d9-ed738f7e228a)
@@ -135,6 +249,8 @@
 
 ## 선으로 도형 만들기
 ![선으로 도형 만들기](https://github.com/hanyoko/THENADLEE/assets/119985173/5cf31e81-e532-44b5-a6a0-6780eadb4a11)
+
+# Footer
 
 ## 자동완성 기능
 ![자동완성 기능](https://github.com/hanyoko/THENADLEE/assets/119985173/248e18c1-4e48-4310-afda-f1dd6ed7b995)
