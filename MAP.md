@@ -337,6 +337,13 @@ const MonthDesc = ({recommenddesc}) => {
 ## 관광지 추가
 ![관광지 추가](https://github.com/hanyoko/THENADLEE/assets/119985173/c906426f-6078-4c54-a9d9-ed738f7e228a)
 
+```js
+
+...
+
+...
+
+```
 
 ## 추천 일정 추가 
 |[제주도]|[싱가포르]|
