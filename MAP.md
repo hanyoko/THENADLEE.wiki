@@ -334,6 +334,56 @@ const MonthDesc = ({recommenddesc}) => {
 ---
 <br/>
 
+# 메인 지도
+
+![메인 지도](https://github.com/hanyoko/THENADLEE/assets/119985173/4c7809a5-d408-44ee-a41d-2800f6aeb844)
+
+```js
+
+...
+const containerStyle = {
+  width: '100%',
+  height: '100vh',
+};
+
+//google map library
+const libs = ['places', 'visualization', 'drawing', 'geometry'];
+
+//CreateSchedule
+
+const CreateSchedule = ({place}) => {
+  const center = useMemo(() => ({ lat: place.city_lat, lng: place.city_lng }), []);
+
+//맵구현
+  const { isLoaded } = useJsApiLoader({
+    googleMapsApiKey: "API 값",
+    libraries: libs
+  });
+if (!isLoaded) return <Skeleton/>;
+return (
+<>
+    <GoogleMap
+        zoom={place.zoom}
+        options={options}
+        libraries={libs}
+        center={center}
+        mapContainerClassName="map-container"
+        mapContainerStyle={containerStyle}
+        onLoad={map=>setMaps(map)}
+        >
+    </GoogleMap>
+</>
+)
+...
+
+```
+> - 메인지도는 `Google Map` 으로 정했습니다. 국내에도 `지도 API`가 있지만, 해외 관광지를 입력하기에는 `Google Map` 이 더 알맞다고 생각했습니다.
+> - 구글맵 `API KEY`에 담긴 library를 불러주고, `useJsApiLoader`에 지도와 라이브러리를 담아둔 변수`{isLoad}`를 만들었습니다.
+> - 지도값이 유효하다면, 선택한 여행지의 위도(lat)와 경도(lng)를 데이터베이스에서 가져오고 설정해둔 좌표로 지도의 `center`가 설정됩니다.
+> - 지도 container의 스타일은 따로 `CSS` 파일에 설정하지 않고, 함수 바깥에 변수로 만들어둔 후에 `mapContainerStyle={containerStyle}` return 값 안에서 담아주었습니다.
+> - 여행지 - 밴쿠버를 클릭했을 때의 사진입니다. 현재의 날짜, 날씨 그리고 밴쿠버의 좌표값이 출력된 것을 확인할 수 있습니다.
+<br/>
+
 ## 관광지 추가
 ![관광지 추가](https://github.com/hanyoko/THENADLEE/assets/119985173/c906426f-6078-4c54-a9d9-ed738f7e228a)
 
