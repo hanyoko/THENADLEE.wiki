@@ -378,22 +378,128 @@ return (
 
 ```
 > - 메인지도는 `Google Map` 으로 정했습니다. 국내에도 `지도 API`가 있지만, 해외 관광지를 입력하기에는 `Google Map` 이 더 알맞다고 생각했습니다.
-> - 구글맵 `API KEY`에 담긴 library를 불러주고, `useJsApiLoader`에 지도와 라이브러리를 담아둔 변수`{isLoad}`를 만들었습니다.
+> - 구글맵 `API KEY`에 담긴 library를 불러주고, `useJsApiLoader`에 지도와 라이브러리를 담아둔 변수`{ isLoad }`를 만들었습니다.
 > - 지도값이 유효하다면, 선택한 여행지의 위도(lat)와 경도(lng)를 데이터베이스에서 가져오고 설정해둔 좌표로 지도의 `center`가 설정됩니다.
-> - 지도 container의 스타일은 따로 `CSS` 파일에 설정하지 않고, 함수 바깥에 변수로 만들어둔 후에 `mapContainerStyle={containerStyle}` return 값 안에서 담아주었습니다.
-> - 여행지 - 밴쿠버를 클릭했을 때의 사진입니다. 현재의 날짜, 날씨 그리고 밴쿠버의 좌표값이 출력된 것을 확인할 수 있습니다.
+> - 지도 `container`의 스타일은 따로 `CSS` 파일에 설정하지 않고, 함수 바깥에 변수로 만들어둔 후에 `mapContainerStyle={containerStyle}` `return` 값 안에서 담아주었습니다.
+> - **여행지 - 밴쿠버**를 클릭했을 때의 사진입니다. 현재의 날짜, 날씨 그리고 밴쿠버의 좌표값이 출력된 것을 확인할 수 있습니다.
 <br/>
+
+## 구글 기본 설명창
+![구글 기본 설명창](https://github.com/hanyoko/THENADLEE/assets/119985173/4366cf89-26b9-4af3-87eb-3d4a18cd1c26)
+> - 구글맵 내에 생성되어있는 마커를 클릭하면 기본적인 설명창이 띄워집니다.
+> - 이것보다는 관광지를 추가했을 때 장소의 이름이 생성되도록 구현하고싶었습니다.
+< br/>
 
 ## 관광지 추가
 ![관광지 추가](https://github.com/hanyoko/THENADLEE/assets/119985173/c906426f-6078-4c54-a9d9-ed738f7e228a)
 
 ```js
+[관광지 이름 출력창]
 
 ...
-
+const infoStyle = {
+    background: 'white',
+    textAlign: 'center',
+    width: '100px',
+    height: '10px',
+    fontSize: '5px'
+  }
+.
+.
+.
+<InfoWindow
+    onLoad={onLoad}
+    position={{lat:d.lat, lng:d.lng}}
+    options={{
+    pixelOffset: new window.google.maps.Size(
+            0,-47
+        )
+    }}
+>
+    <div style={infoStyle}>
+        <h2>{`${d.spotname}`}</h2>
+    </div>
+</InfoWindow>
 ...
 
 ```
+> - 지도 상에 관광지가 추가되었을 때 `spotname` 을 이용해서 하얀 박스 형태의 관광지명이 출력되도록 구현했습니다.
+<br/>
+
+```js
+[관광지 추가]
+
+...
+const AddSpot = ({spotname,nation, p_lat, p_lng , img,  time ,map}) => {
+    const adds = useSelector(state=>state.add.right)
+
+    // const [deleteArr, setDeleteArr ] = useState(spotname) ; 
+    const dispatch = useDispatch() ;
+    const onclick= ()=>{
+
+        dispatch(setLeft(spotname,nation,p_lat,p_lng,img,time));
+        
+        // +시 배열에서 삭제
+    }
+
+    const onMouseEnter = (lat,lng)=>{
+        dispatch(setENTER(lat,lng))
+        map.panTo({lat,lng})
+    }
+...
+
+...
+export const setRight = (spotname,nation,lat,lng,img,time) => ({
+    type: SET_RIGHT,
+    add:{
+        spot_name : spotname,
+        Nation: nation,
+        spot_lat : lat,
+        spot_lng : lng,
+        img_url : img,
+        time : time
+    }
+})
+
+export const setLeft = (spotname,nation,lat,lng,img,time)=>({
+    type:SET_LEFT,    
+    add:{
+        spotname,
+        nation,
+        lat,
+        lng,
+        img,
+        time
+    }
+})
+.
+.
+.
+export function adds(state=initialState,action){
+    switch(action.type){
+        case SET_RIGHT:
+            // x 버튼 클릭 ,,왼쪽
+            const leftadds = state.left.filter(left=> left.spotname !== action.add.spot_name)
+            return{
+                ...state,
+                left: leftadds,
+                right: state.right.concat(action.add)
+            }
+        case SET_LEFT:
+            //플러스버튼클릭
+            const rightadds = state.right.filter(right=> right.spot_name !== action.add.spotname)
+            console.log(action.add.spotname)
+            return{
+                ...state,
+                left: state.left.concat(action.add),
+                right: rightadds
+            } ;
+.
+.
+.
+...
+```
+> - 
 
 ## 추천 일정 추가 
 |[제주도]|[싱가포르]|
@@ -414,9 +520,6 @@ export async function recommendFetch(places){
   }
 ...
 ```
-
-## 구글 기본 설명창
-![구글 기본 설명창](https://github.com/hanyoko/THENADLEE/assets/119985173/4366cf89-26b9-4af3-87eb-3d4a18cd1c26)
 
 ## 마우스 드래그
 ![마우스 드래그](https://github.com/hanyoko/THENADLEE/assets/119985173/6f57cfd5-42a3-414c-9991-14623c6f514e)
