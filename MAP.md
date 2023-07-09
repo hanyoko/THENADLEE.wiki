@@ -895,6 +895,7 @@ render () {
 ## 자동 완성 이동
 ![자동완성 이동](https://github.com/hanyoko/THENADLEE/assets/119985173/5f8b005a-4127-4617-bb31-dec77e426f8b)
 > - 검색했던 휘슬러로 이동된 상태입니다.
+<br/>
 
 ---
 <br/>
