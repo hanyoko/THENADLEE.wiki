@@ -358,7 +358,7 @@ return (
 ![구글 기본 설명창](https://github.com/hanyoko/THENADLEE/assets/119985173/4366cf89-26b9-4af3-87eb-3d4a18cd1c26)
 > - 구글맵 내에 생성되어있는 마커를 클릭하면 기본적인 설명창이 띄워집니다.
 > - 이것보다는 관광지를 추가했을 때 장소의 이름이 생성되도록 구현하고싶었습니다.
-< br/>
+<br/>
 
 ## 마우스 드래그
 ![마우스 드래그](https://github.com/hanyoko/THENADLEE/assets/119985173/6f57cfd5-42a3-414c-9991-14623c6f514e)
