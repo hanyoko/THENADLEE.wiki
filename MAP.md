@@ -729,6 +729,11 @@ const AddTurning = ({adds,uparr,downarr,index}) => {
 > - 배열의 순서에 맞게 변경된 노란색 선도 확인할 수 있습니다.
 <br/>
 
+## 순서 삭제
+![순서 삭제](https://github.com/hanyoko/THENADLEE/assets/119985173/6f118a7e-bd33-4a2b-885e-79fad4d02086)
+> - 휴지통 모양의 버튼을 누르면 배열에서 삭제 됩니다.
+<br/>
+
 ---
 <br/>
 
