@@ -418,7 +418,7 @@ const onMouseEnter = (lat,lng)=>{
 > - 또한, 선택된 관광지의 좌표값으로 이동되는 것과 함께 해당 좌표에 `Marker`가 찍히도록 구현했습니다. 
 > - 관광지마다 추천 여행 시간을 데이터베이스에 입력해두어, 선택된 관광지의 여행시간이 **총 여행 시간**에 입력됩니다.
 > - 선택한 관광지의 갯수가 늘어난다면 여행시간이 자동으로 더해집니다.
-> - 여행 시간은 해당 관광지에서 머무르기에 적당한 시간으로 설정해두었습니다.
+> - 여행 시간은 해당 관광지에서 머무르기에 적당한 시간으로 데이터베이스에 입력해두었습니다.
 <br/>
 
 ## 관광지 추가
@@ -612,15 +612,92 @@ export async function recommendFetch(places){
     return response.data
   }
 ...
+
+.
+.
+.
+case SET_LEFTALL:
+            //추천장소 모두추가
+            // 오른쪽배열에서 왼쪽값들을 제외시킨값
+            // 조건으로줄 새로운 배열값만들기
+            let spotname = action.add.map(left=>left.spotname)
+            //right에 필터를 주고 spotname과  right의spot_name 이 일치하지않는값을 반환 
+            let newarr=state.right.filter(list=> spotname.indexOf(list.spot_name)===-1)
+            return{
+                ...state,
+                right:newarr,
+                left:action.add
+            };
+case SET_RESET:
+            // 전체 삭제
+            return{
+                ...state,
+                left:[],
+                right:[...state.left]
+            }
+.
+.
+.
+
 ```
 > - 추천 일정 팝업에서 모두 선택 버튼을 누른다면, 모든 추천 관광지가 왼쪽의 배열에 추가되고 추천 여행시간이 입력됩니다.
 > - 무조건적으로 모두 선택해야하는 것은 아니며, 원하지 않는 관광지는 클릭해서 배열에서 제외시킬 수 있습니다.
+> - 장소전체삭제 버튼을 누르면 추가되었던 배열이 모두 삭제되어 빈배열이 되도록 구현했습니다.
+<br/>
 
 ## 순서 변경
 ![순서 변경](https://github.com/hanyoko/THENADLEE/assets/119985173/8b04b23a-be32-40e9-8225-c371c5f49f84)
+```js
+
+...
+case SET_TOP:
+            return{
+                ...state,
+                left:action.arr
+            }
+case SET_DOWN:
+            return{
+                ...state,
+                left:action.arr
+            }
+
+...
+
+...
+const AddTurning = ({adds,uparr,downarr,index}) => {
+    const dispatch = useDispatch() ;
+    const onclick= ()=>{
+        dispatch(setRight(adds.spotname,adds.nation,adds.lat,adds.lng ,adds.img,adds.time));
+    }
+    return (
+.
+.
+.
+                    <div className='AddTurning_contents_p_right'>
+                        <div><span onClick={onclick}><FaTrash/></span></div>
+                    </div>
+                </div>
+                <div className='AddTurning_contents_arrow'>
+                    <AiFillCaretUp onClick={()=>uparr(index)}/>
+                    <AiFillCaretDown onClick={()=>downarr(index)}/>
+                </div>
+            </li>
+    );
+};
+...
+
+```
+> - 변경하고자 하는 관광지의 버튼에 마우스를 가져가면 `hover` 된 상태의 버튼을 확인할 수 있습니다.
+> - ▲ 버튼을 누르면 배열이 하나 올라가게 됩니다.
+> - ▼ 버튼을 누르면 배열이 하나 내려가게 됩니다.
+> - 배열의 순서가 변경됨에 따라, 처음에 배열 순서에 맞게 생성되었던 노란색 선도 변경됩니다.
+<br/> 
 
 ## 순서 변경 완료
 ![순서 변경 완료](https://github.com/hanyoko/THENADLEE/assets/119985173/831fb61f-84cd-4465-84cb-45aab8d6482b)
+> - Vancouver의 UBC 배열의 순서가 위로 변경된 상태입니다.
+> - 배열의 순서에 맞게 변경된 노란색 선도 확인할 수 있습니다.
+<br/>
 
 ## 마커
 ![마커](https://github.com/hanyoko/THENADLEE/assets/119985173/215e6368-75ed-412f-8ea4-80acfd944c65)
