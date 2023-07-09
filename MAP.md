@@ -736,7 +736,7 @@ const AddTurning = ({adds,uparr,downarr,index}) => {
 ---
 <br/>
 
-# Drawing Manager
+# 🖌 Drawing Manager
 ```js
 
 .
