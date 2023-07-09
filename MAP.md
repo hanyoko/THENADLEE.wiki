@@ -42,7 +42,7 @@
   <div id="engCityname">{place.cityname}</div>
 ...
 > - 위에서 설명한 params의 값에 맞는 데이터베이스에서 나라이름을 가져와 각 `div` 출력해줍니다.
-> - 
+<br/>
 
 ## 오늘의 날씨 나타내기
 
@@ -83,6 +83,7 @@ function Weather({ setCold, cityname }) {
 > - 날씨를 나타낼 때, 렌더링되는 순간의 날씨를 출력하기 위해서 컴포넌트가 렌더링 될 때마다 특정 작업을 실행해주는 `useEffect()`를 사용했습니다.
 > - 처음 작업했을 때는 `useEffect`를 사용하지 않고 코드를 짰는데 하루만에 `API`가 **OVER** 되어 `API 값`이 **차단되는 현상**이 생겼습니다.
 > - `API`의 특성상 횟수의 **제한**이 있기 때문에 **렌더링을 최소화** 하기 위해서 `useEffect()` 를 사용해 날씨 값을 담아주었고, 컴포넌트가 화면에 가장 처음 렌더링 될 때 한번만 실행시키기 위해 `deps` 위치에 **빈 배열**을 담아주었습니다 !
+<br/>
 
 ## 오늘의 날짜 나타내기
 
@@ -131,6 +132,7 @@ function Weather({ setCold, cityname }) {
 <br/>
 
 # 여행기
+<br/>
 
 ## 여행기 1
 ![여행기 1](https://github.com/hanyoko/THENADLEE/assets/119985173/0331fbbf-b1c7-489c-8b2c-df13b68fa0de)
@@ -210,6 +212,8 @@ return (
 <br/>
 
 _**아래의 폴더를 열어, 각 월에 출력되는 여행 Tip을 확인해볼 수 있습니다.**_
+<br/>
+
 <details><summary>여행 Tip</summary>
 
 ## 여행 Tip 2
@@ -271,6 +275,7 @@ const MonthDesc = ({recommenddesc}) => {
 ```
 > - 빈 배열을 `strArr` 이라는 변수에 담아주고, `for 문`을 돌려서 출력된 값을 변수에 `push` 했습니다. 그리고 `recommend` 변수에 `filter` 된 값을 담아 여행기간의 값을 출력합니다.
 > - 만들어져있는 `Calendar`에서 선택된 여행 기간에 해당하는 값을 데이터베이스에서 가져와서 여행 Tip을 출력되도록 구현했습니다.
+<br/>
 
 ### 여행 Tip `console`
 ![여행 팁 console](https://github.com/hanyoko/THENADLEE/assets/119985173/fc13cf3c-64b4-405b-a2a7-fa9be38bd670)
@@ -699,7 +704,7 @@ const AddTurning = ({adds,uparr,downarr,index}) => {
 > - 배열의 순서에 맞게 변경된 노란색 선도 확인할 수 있습니다.
 <br/>
 
-#Drawing Manager
+# Drawing Manager
 ```js
 
 .
