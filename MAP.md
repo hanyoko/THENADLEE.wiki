@@ -138,6 +138,9 @@ function Weather({ setCold, cityname }) {
 > - `new Date()`를 이용해서 오늘의 날짜를 출력해줍니다.
 <br/>
 
+---
+<br/>
+
 # 여행기
 <br/>
 
@@ -172,6 +175,9 @@ const Blogpopup = ({setBlog,place}) => {
 > - `place` 의 값에 맞는 블로그의 주소를 데이터베이스에서 가져옵니다.
 > - 주소를 `useState` 로 상태관리를 해주면서 여행기를 열었을 때는 첫번째 블로그를 가져오도록 `useState(place.blog1)` 에 `[url, seturl]` 을 담았습니다.
 > - 각 여행지마다 총 3개의 블로그 주소를 데이터베이스에 담아두었고, 사진에서 볼 수 있듯이 **각 버튼을 클릭했을 때** 블로그가 변경되도록 `onClick` 에 blog1, 2, 3을 걸었습니다.
+<br/>
+
+---
 <br/>
 
 # 여행 Tip
@@ -293,6 +299,9 @@ const MonthDesc = ({recommenddesc}) => {
 ### 여행 Tip `console`
 ![여행 팁 console](https://github.com/hanyoko/THENADLEE/assets/119985173/fc13cf3c-64b4-405b-a2a7-fa9be38bd670)
 > - 서버 파일에서 서버가 작동 중일 때, 여행지의 여행기간을 선택하면 여행지에 담겨있는 여행 Tip 데이터베이스를 확인할 수 있는 `console` 창 입니다.
+<br/>
+
+---
 <br/>
 
 ---
