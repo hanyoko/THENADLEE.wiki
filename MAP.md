@@ -1,7 +1,7 @@
-# 지도 구현 - 수정 중
+# 🌏 지도 구현 - 수정 중
 <br/>
  
-# 각 여행지 별 메인 지도
+# 🚩 각 여행지 별 메인 지도
 <br/>
 
 |[제주도]|[싱가포르]|
@@ -141,7 +141,7 @@ function Weather({ setCold, cityname }) {
 ---
 <br/>
 
-# 여행기
+# 📖 여행기
 <br/>
 
 ## 여행기 1
@@ -180,7 +180,7 @@ const Blogpopup = ({setBlog,place}) => {
 ---
 <br/>
 
-# 여행 Tip
+# 💡 여행 Tip
 ![여행 팁 1](https://github.com/hanyoko/THENADLEE/assets/119985173/f37592f0-ec17-4601-8eb7-4d44ca4ade9f)
 
 ```js
@@ -304,7 +304,7 @@ const MonthDesc = ({recommenddesc}) => {
 ---
 <br/>
 
-# 메인 지도
+# 🗺 메인 지도
 
 ![메인 지도](https://github.com/hanyoko/THENADLEE/assets/119985173/4c7809a5-d408-44ee-a41d-2800f6aeb844)
 
@@ -845,7 +845,7 @@ const optionsPolyline = {
 ---
 <br/>
 
-# Search Box - 자동완성 기능
+# 🔎 Search Box - 자동완성 기능
 ![자동완성 기능](https://github.com/hanyoko/THENADLEE/assets/119985173/248e18c1-4e48-4310-afda-f1dd6ed7b995)
 ```js
 .
@@ -900,7 +900,7 @@ render () {
 ---
 <br/>
 
-# Footer
+# 📝 Footer
 > - `Google Map` 에서 제공되는 기능입니다. 
 <br/>
 
