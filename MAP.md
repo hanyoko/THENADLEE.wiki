@@ -720,6 +720,9 @@ const AddTurning = ({adds,uparr,downarr,index}) => {
 > - 배열의 순서에 맞게 변경된 노란색 선도 확인할 수 있습니다.
 <br/>
 
+---
+<br/>
+
 # Drawing Manager
 ```js
 
