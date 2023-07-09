@@ -128,61 +128,7 @@ function Weather({ setCold, cityname }) {
 > - 날짜를 나타내기 위해서 월(`months`) 변수에 배열을 담아 각 월을 담아주었습니다.
 > - 요일을 나타내기 위해서 요일(`days`) 변수에 배열을 담아 각 요일을 담아주었는데, 처음에는 Mon 부터 담았는데 제대로 출력이 되지 않았습니다. 다시 작업해보았는데 일요일(Sun)부터 담아주니 정상적으로 출력되었습니다 .. !
 > - `new Date()`를 이용해서 오늘의 날짜를 출력해줍니다.
-
-## 추천 일정
-
-|[제주도]|[싱가포르]|
-|:--:|:--:|
-|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/b2c0db12-cdb9-4cdb-aab3-3e4471f28d65'>|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/324af89f-7c94-4a2b-ab04-7b06fe9cce48'>|
-
-|[하얼빈]|[밴쿠버]|
-|:--:|:--:|
-|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/87963db5-d409-44fd-9fc3-b21e761f765d'>|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/a01c8242-5e27-4782-93f7-4abb090e22c4'>|
 <br/>
-
-```js
-[Map.js]
-
-...
-const Map = () => {
-    html2canvas(document.querySelector(".map-container")).then(canvas=>{
-        document.querySelector(".map-container").appendChild(canvas);
-    })
-    const [blog,setBlog] = useState(false)
-    const [recommend,setRecommend] = useState(false)
-    const {places} = useParams()
-    const state = useAsync(()=>productFetch(places),[]);
-    const {loading,error,data} = state;
-    if (loading) return <div>로딩중</div>
-    if (error) return <div>에러발생</div>
-    if (!data) return null
-    const [place] = data;   
-    return (
-        <div style={{display:"flex"}} className="map">
-            <MultiButton setBlog={setBlog} setRecommend={setRecommend}/>
-            {blog && <Blogpopup setBlog={setBlog} place={place}/>}
-            {recommend && <Recommend setRecommend={setRecommend} place={place}/>}
-            <CreateSchedule place={place}/>
-        </div>
-    );
-};
-```
-
-```js
-[Multibutton.js]
-...
-const MultiButton = ({setBlog,setRecommend}) => {
-...
-
-...
-<a href='#' onClick={()=>setBlog(true)}>여행기</a>
-<a href='#' onClick={()=>setRecommend(true)}>추천일정</a>
-...
-```
-> - `{places}` 를 `useParams()`에 담는 변수로 설정하고 선택된 값에 맞는 값을 데이터베이스에서 가져옵니다.
-> - DB에 담긴 Jeju / Singapore / Harbin / Vancouver 중, 각 값에 맞는 **lag / lng(좌표값)**, **zoom**, **한국어 나라이름**, **블로그** 그리고 **여행 Tip**이 지도에 나타나도록 구현했습니다.
-> - [Map.js]에서 `useState()` 에 blog와 recommend를 `useState(false)` 상태관리에 담아주고, 배열이나 객체의 속성을 해체하여 그 값을 개별 변수로 담을수 있게 하는 구조분해할당을 이용해서 [MultiControl.js]에서 `setBlog`와 `setRecommend`의 값을 가져옵니다. 그 값을 여행기(`setBlog(true)`)와 추천일정(`setRecommend(true)`)에 불러줍니다.
-
 
 # 여행기
 
@@ -390,41 +336,90 @@ return (
 > - 이것보다는 관광지를 추가했을 때 장소의 이름이 생성되도록 구현하고싶었습니다.
 < br/>
 
-## 관광지 추가
-![관광지 추가](https://github.com/hanyoko/THENADLEE/assets/119985173/c906426f-6078-4c54-a9d9-ed738f7e228a)
-
+## 마우스 드래그
+![마우스 드래그](https://github.com/hanyoko/THENADLEE/assets/119985173/6f57cfd5-42a3-414c-9991-14623c6f514e)
 ```js
-[관광지 이름 출력창]
 
 ...
-const infoStyle = {
-    background: 'white',
-    textAlign: 'center',
-    width: '100px',
-    height: '10px',
-    fontSize: '5px'
+// 1.액션 타입
+const SET_ENTERED = "SET_ENTERED" ;
+const SET_LEAVED = "SET_LEAVED" ;
+
+//2.액션 생성함수
+export const setENTER = (lat,lng)=>({
+    type:SET_ENTERED,
+    lat,
+    lng
+})
+
+export const setLEAVE = () =>({
+    type:SET_LEAVED
+})
+
+
+//3.초기값 생성
+export const initialState = {
+    lat:"",
+    lng:"",
+}
+
+// 4.리듀서 생성
+export default function Marker(state=initialState,action){
+    switch(action.type){
+        case SET_ENTERED:
+            return{
+                lat:action.lat,
+                lng:action.lng
+            }
+        case SET_LEAVED:
+            return{
+                lat:"",
+                lng:"",
+            }
+        default:
+            return state;
+    }
+}
+...
+
+...
+.
+.
+.
+export async function markerFetch(places){
+    const response = await axios.get(`${API_URL}/marker/${places}`);
+    return response.data
   }
 .
 .
 .
-<InfoWindow
-    onLoad={onLoad}
-    position={{lat:d.lat, lng:d.lng}}
-    options={{
-    pixelOffset: new window.google.maps.Size(
-            0,-47
-        )
-    }}
->
-    <div style={infoStyle}>
-        <h2>{`${d.spotname}`}</h2>
-    </div>
-</InfoWindow>
+...
+
+...
+.
+.
+.
+const[map,setMaps]=useState(/**@type google.maps.Map*/(null)) //google map 상태관리.
+.
+.
+.
+const onMouseEnter = (lat,lng)=>{
+        dispatch(setENTER(lat,lng))
+        map.panTo({lat,lng})
+    }
+.
+.
+.
 ...
 
 ```
-> - 지도 상에 관광지가 추가되었을 때 `spotname` 을 이용해서 하얀 박스 형태의 관광지명이 출력되도록 구현했습니다.
+> - 마우스를 관광지 목록 중 하나의 관광지에 올렸을 때, 지도가 해당 관광지의 좌표로 이동됩니다.
+> - `useState`에 담긴 `map`의 상태관리에 `panTo`를 사용할 수 있도록 `@type` 을 작성해주었고, `map` 변수에 `panTo`의 기능을 사용해서 데이터베이스에서 가져온 좌표값에 따라 지도가 이동되도록 구현했습니다.
+> - 또한, 선택된 관광지의 좌표값으로 이동되는 것과 함께 해당 좌표에 `Marker`가 찍히도록 구현했습니다. 
 <br/>
+
+## 관광지 추가
+![관광지 추가](https://github.com/hanyoko/THENADLEE/assets/119985173/c906426f-6078-4c54-a9d9-ed738f7e228a)
 
 ```js
 [관광지 추가]
@@ -498,8 +493,103 @@ export function adds(state=initialState,action){
 .
 .
 ...
+
 ```
-> - 
+> - `useSelector`를 사용해서 `store state`에 데이터를 등록해주고, 액션 함수를 실행해서 `store`에 변경된 `state`값을 저장하기 위해서 `useDispatch` 라는 리액트 훅을 사용하여 액션을 실행시켰습니다.
+> - 미리 만들어 둔 `add` 라는 `module` 을 가져와서 사용했습니다.
+> - 오른쪽 바에 생성된 관광지 목록에서 원하는 관광지를 추가할 수 있습니다.
+> - 관광지를 추가한다면 왼쪽에 선택된 `li` 데이터 카드가 넘어가면서 배열이 생성됩니다.
+> - 추가한 **순서대로** 관광지에 **노란색 선**이 생성됩니다. 
+<br/>
+
+```js
+[관광지 이름 출력창]
+
+...
+const infoStyle = {
+    background: 'white',
+    textAlign: 'center',
+    width: '100px',
+    height: '10px',
+    fontSize: '5px'
+  }
+.
+.
+.
+<InfoWindow
+    onLoad={onLoad}
+    position={{lat:d.lat, lng:d.lng}}
+    options={{
+    pixelOffset: new window.google.maps.Size(
+            0,-47
+        )
+    }}
+>
+    <div style={infoStyle}>
+        <h2>{`${d.spotname}`}</h2>
+    </div>
+</InfoWindow>
+...
+
+```
+> - 지도 상에 관광지가 추가되었을 때, 하얀 박스 형태 안에 관광지명이 출력되도록 구현했습니다.
+> - 하얀 박스에서 X 창을 클릭하면 관광지명 박스가 사라집니다.
+<br/>
+
+## 추천 일정
+
+|[제주도]|[싱가포르]|
+|:--:|:--:|
+|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/b2c0db12-cdb9-4cdb-aab3-3e4471f28d65'>|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/324af89f-7c94-4a2b-ab04-7b06fe9cce48'>|
+
+|[하얼빈]|[밴쿠버]|
+|:--:|:--:|
+|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/87963db5-d409-44fd-9fc3-b21e761f765d'>|<img src='https://github.com/hanyoko/THENADLEE/assets/119985173/a01c8242-5e27-4782-93f7-4abb090e22c4'>|
+<br/>
+
+```js
+[Map.js]
+
+...
+const Map = () => {
+    html2canvas(document.querySelector(".map-container")).then(canvas=>{
+        document.querySelector(".map-container").appendChild(canvas);
+    })
+    const [blog,setBlog] = useState(false)
+    const [recommend,setRecommend] = useState(false)
+    const {places} = useParams()
+    const state = useAsync(()=>productFetch(places),[]);
+    const {loading,error,data} = state;
+    if (loading) return <div>로딩중</div>
+    if (error) return <div>에러발생</div>
+    if (!data) return null
+    const [place] = data;   
+    return (
+        <div style={{display:"flex"}} className="map">
+            <MultiButton setBlog={setBlog} setRecommend={setRecommend}/>
+            {blog && <Blogpopup setBlog={setBlog} place={place}/>}
+            {recommend && <Recommend setRecommend={setRecommend} place={place}/>}
+            <CreateSchedule place={place}/>
+        </div>
+    );
+};
+```
+
+```js
+[Multibutton.js]
+...
+const MultiButton = ({setBlog,setRecommend}) => {
+...
+
+...
+<a href='#' onClick={()=>setBlog(true)}>여행기</a>
+<a href='#' onClick={()=>setRecommend(true)}>추천일정</a>
+...
+```
+> - `{places}` 를 `useParams()`에 담는 변수로 설정하고 선택된 값에 맞는 값을 데이터베이스에서 가져옵니다.
+> - DB에 담긴 Jeju / Singapore / Harbin / Vancouver 중, 각 값에 맞는 **lag / lng(좌표값)**, **zoom**, **한국어 나라이름**, **블로그** 그리고 **여행 Tip**이 지도에 나타나도록 구현했습니다.
+> - [Map.js]에서 `useState()` 에 blog와 recommend를 `useState(false)` 상태관리에 담아주고, 배열이나 객체의 속성을 해체하여 그 값을 개별 변수로 담을수 있게 하는 구조분해할당을 이용해서 [MultiControl.js]에서 `setBlog`와 `setRecommend`의 값을 가져옵니다. 그 값을 여행기(`setBlog(true)`)와 추천일정(`setRecommend(true)`)에 불러줍니다.
+<br/>
 
 ## 추천 일정 추가 
 |[제주도]|[싱가포르]|
@@ -520,9 +610,7 @@ export async function recommendFetch(places){
   }
 ...
 ```
-
-## 마우스 드래그
-![마우스 드래그](https://github.com/hanyoko/THENADLEE/assets/119985173/6f57cfd5-42a3-414c-9991-14623c6f514e)
+> - 추천 일정
 
 ## 순서 변경
 ![순서 변경](https://github.com/hanyoko/THENADLEE/assets/119985173/8b04b23a-be32-40e9-8225-c371c5f49f84)
