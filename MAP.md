@@ -304,9 +304,6 @@ const MonthDesc = ({recommenddesc}) => {
 ---
 <br/>
 
----
-<br/>
-
 # 메인 지도
 
 ![메인 지도](https://github.com/hanyoko/THENADLEE/assets/119985173/4c7809a5-d408-44ee-a41d-2800f6aeb844)
