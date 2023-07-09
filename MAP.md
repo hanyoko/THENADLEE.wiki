@@ -296,7 +296,7 @@ const MonthDesc = ({recommenddesc}) => {
 > - 만들어져있는 `Calendar`에서 선택된 여행 기간에 해당하는 값을 데이터베이스에서 가져와서 여행 Tip을 출력되도록 구현했습니다.
 <br/>
 
-### 여행 Tip `console`
+## 여행 Tip `console`
 ![여행 팁 console](https://github.com/hanyoko/THENADLEE/assets/119985173/fc13cf3c-64b4-405b-a2a7-fa9be38bd670)
 > - 서버 파일에서 서버가 작동 중일 때, 여행지의 여행기간을 선택하면 여행지에 담겨있는 여행 Tip 데이터베이스를 확인할 수 있는 `console` 창 입니다.
 <br/>
