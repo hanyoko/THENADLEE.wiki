@@ -49,7 +49,9 @@
 ```js
 [Weather.js]
 
-...
+.
+.
+.
 function Weather({ setCold, cityname }) {
 
   const url = `${api.base}weather?q=${cityname}&appid=${api.key}`;
@@ -68,15 +70,16 @@ function Weather({ setCold, cityname }) {
         });
       });
   },[])
-
-...
-
-...
+.
+.
+.
 <div className="weatherBox">
         <Temperature>{(weather.temperature - 273.15).toFixed(2)}℃</Temperature>
         <h2>{weather.main}</h2>
 </div>
-...
+.
+.
+.
 ```
 > - 각 여행지의 현재 날씨를 출력하고 싶어서 `Weather API`를 사용했습니다.
 > - 여행지의 이름을 담아줘야 해서 `cityname` 데이터베이스에서 가져와 `API`에 담아주었습니다.
@@ -90,7 +93,9 @@ function Weather({ setCold, cityname }) {
 ```js
 [Weather.js]
 
-...
+.
+.
+.
 // 날짜 가져오기
   const dateBuilder = (d) => {
     let months = [
@@ -117,13 +122,15 @@ function Weather({ setCold, cityname }) {
 
     return `${day} ${date} ${month} ${year}`;
   };
-...
-
-...
+.
+.
+.
 <div className="locationBox"> 
         <DateDiv> {dateBuilder(new Date())} </DateDiv>
 </div>
-...
+.
+.
+.
 
 ```
 > - 날짜를 나타내기 위해서 월(`months`) 변수에 배열을 담아 각 월을 담아주었습니다.
@@ -145,17 +152,22 @@ function Weather({ setCold, cityname }) {
 
 ```js
 
-...
+.
+.
+.
 // 주소는 데이터베이스에서 받아올 예정 .
 const Blogpopup = ({setBlog,place}) => {
     const [url,seturl] = useState(place.blog1)
     function BlogPost(post){seturl(post)}
-...
-
-...
+.
+.
+.
 ~ onClick={()=>BlogPost(place.blog1)}> 
                            // blog2, blog3
-...
+.
+.
+.
+
 ```
 > - `place` 의 값에 맞는 블로그의 주소를 데이터베이스에서 가져옵니다.
 > - 주소를 `useState` 로 상태관리를 해주면서 여행기를 열었을 때는 첫번째 블로그를 가져오도록 `useState(place.blog1)` 에 `[url, seturl]` 을 담았습니다.
@@ -167,13 +179,11 @@ const Blogpopup = ({setBlog,place}) => {
 
 ```js
 
-...
 const [startDate, setStartDate] = useState(null);
 const [endDate,setEndDate] =useState(null);
-...
-
-
-...
+.
+.
+.
  //캘린더 날짜 상태관리
      const [ dates , setDates ] = useState({
         start:"",    
@@ -191,9 +201,9 @@ const [endDate,setEndDate] =useState(null);
         }
     }
     const term = (dates.start && dates.end) ? <p name='start'>{dates.start}~{dates.end}</p>:<></>
-...
-
-...
+.
+.
+.
 return (
  .
  .
@@ -203,7 +213,6 @@ return (
  .
  .
 )
-...
 
 ```
 > - `Calendar` 를 이용해서 여행 날짜를 정하면, 여행 일정 시기에 맞는 여행 Tip을 출력합니다.
@@ -240,11 +249,13 @@ _**아래의 폴더를 열어, 각 월에 출력되는 여행 Tip을 확인해�
 
 ```js
 
-...
+.
+.
+.
 const monthInfo =Number(dates.start.slice(5,7));
-...
-
-...
+.
+.
+.
 let strArr = [];
     for (let Key in data[0]) {
         if(data[0].hasOwnProperty(Key)) {
@@ -253,13 +264,13 @@ let strArr = [];
     }
 
 const recommend = strArr.filter((str,index)=>index == monthInfo-1)
-...
-
-...
+.
+.
+.
 {recommend.length > 0 && <MonthDesc recommenddesc={recommend}/>}
-...
-
-...
+.
+.
+.
 const MonthDesc = ({recommenddesc}) => {
     return (
         <>
@@ -270,7 +281,9 @@ const MonthDesc = ({recommenddesc}) => {
         </>
     );
 };
-...
+.
+.
+.
 
 ```
 > - 빈 배열을 `strArr` 이라는 변수에 담아주고, `for 문`을 돌려서 출력된 값을 변수에 `push` 했습니다. 그리고 `recommend` 변수에 `filter` 된 값을 담아 여행기간의 값을 출력합니다.
@@ -345,7 +358,9 @@ return (
 ![마우스 드래그](https://github.com/hanyoko/THENADLEE/assets/119985173/6f57cfd5-42a3-414c-9991-14623c6f514e)
 ```js
 
-...
+.
+.
+.
 // 1.액션 타입
 const SET_ENTERED = "SET_ENTERED" ;
 const SET_LEAVED = "SET_LEAVED" ;
@@ -385,9 +400,6 @@ export default function Marker(state=initialState,action){
             return state;
     }
 }
-...
-
-...
 .
 .
 .
@@ -395,12 +407,6 @@ export async function markerFetch(places){
     const response = await axios.get(`${API_URL}/marker/${places}`);
     return response.data
   }
-.
-.
-.
-...
-
-...
 .
 .
 .
@@ -415,7 +421,6 @@ const onMouseEnter = (lat,lng)=>{
 .
 .
 .
-...
 
 ```
 > - 마우스를 관광지 목록 중 하나의 관광지에 올렸을 때, 지도가 해당 관광지의 좌표로 이동됩니다.
@@ -432,7 +437,9 @@ const onMouseEnter = (lat,lng)=>{
 ```js
 [관광지 추가]
 
-...
+.
+.
+.
 const AddSpot = ({spotname,nation, p_lat, p_lng , img,  time ,map}) => {
     const adds = useSelector(state=>state.add.right)
 
@@ -449,9 +456,9 @@ const AddSpot = ({spotname,nation, p_lat, p_lng , img,  time ,map}) => {
         dispatch(setENTER(lat,lng))
         map.panTo({lat,lng})
     }
-...
-
-...
+.
+.
+.
 export const setRight = (spotname,nation,lat,lng,img,time) => ({
     type: SET_RIGHT,
     add:{
@@ -500,7 +507,6 @@ export function adds(state=initialState,action){
 .
 .
 .
-...
 
 ```
 > - `useSelector`를 사용해서 `store state`에 데이터를 등록해주고, 액션 함수를 실행해서 `store`에 변경된 `state`값을 저장하기 위해서 `useDispatch` 라는 리액트 훅을 사용하여 액션을 실행시켰습니다.
@@ -513,7 +519,9 @@ export function adds(state=initialState,action){
 ```js
 [관광지 이름 출력창]
 
-...
+.
+.
+.
 const infoStyle = {
     background: 'white',
     textAlign: 'center',
@@ -537,7 +545,9 @@ const infoStyle = {
         <h2>{`${d.spotname}`}</h2>
     </div>
 </InfoWindow>
-...
+.
+.
+.
 
 ```
 > - 지도 상에 관광지가 추가되었을 때, 하얀 박스 형태 안에 관광지명이 출력되도록 구현했습니다.
@@ -581,18 +591,24 @@ const Map = () => {
         </div>
     );
 };
+...
+
 ```
 
 ```js
 [Multibutton.js]
-...
+.
+.
+.
 const MultiButton = ({setBlog,setRecommend}) => {
-...
-
-...
+.
+.
+.
 <a href='#' onClick={()=>setBlog(true)}>여행기</a>
 <a href='#' onClick={()=>setRecommend(true)}>추천일정</a>
-...
+.
+.
+.
 ```
 > - `{places}` 를 `useParams()`에 담는 변수로 설정하고 선택된 값에 맞는 값을 데이터베이스에서 가져옵니다.
 > - DB에 담긴 Jeju / Singapore / Harbin / Vancouver 중, 각 값에 맞는 **lag / lng(좌표값)**, **zoom**, **한국어 나라이름**, **블로그** 그리고 **여행 Tip**이 지도에 나타나도록 구현했습니다.
@@ -850,7 +866,7 @@ render () {
 .
 ```
 > - 자동 완성은 `Maps JavaScript API`에 포함되어 있는 장소 라이브러리의 기능입니다.
-> - 자동 완성을 사용하여 애플리케이션에 Google 지도 검색창의 검색 전 입력 기능을 제공할 수 있습니다.
+> - 자동 완성을 사용하여 애플리케이션에 `Google` 지도 검색창의 검색 전 입력 기능을 제공할 수 있습니다.
 > - 웹페이지에 텍스트 입력란을 추가하고 해당 입력란의 문자 입력을 모니터링합니다. 
 > - 사용자가 텍스트를 입력함에 따라 자동 완성이 드롭다운 선택 목록 형식으로 장소 예상 검색어를 반환합니다. 
 > - 사용자가 목록에서 장소를 선택하면 장소에 대한 정보가 자동 완성 객체에 반환되며 애플리케이션에서 정보를 가져올 수 있습니다.
