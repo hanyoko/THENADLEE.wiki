@@ -892,6 +892,10 @@ render () {
 > - 또한, `Search Box` 기능에 `panTo` 기능을 활용하여 검색된 지역을 클릭하면 해당 지역으로 지도가 움직이도록 구현했습니다.
 <br/>
 
+## 자동 완성 이동
+![자동완성 이동](https://github.com/hanyoko/THENADLEE/assets/119985173/5f8b005a-4127-4617-bb31-dec77e426f8b)
+> - 검색했던 휘슬러로 이동된 상태입니다.
+
 ---
 <br/>
 
