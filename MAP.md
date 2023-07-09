@@ -699,31 +699,169 @@ const AddTurning = ({adds,uparr,downarr,index}) => {
 > - 배열의 순서에 맞게 변경된 노란색 선도 확인할 수 있습니다.
 <br/>
 
+#Drawing Manager
+```js
+
+.
+.
+.
+{state_places.map((d,index)=><Marker
+        key={index}
+        onLoad = {onLoad}
+        position={{lat:d.lat, lng:d.lng}}
+        options={{
+          width: '30px',
+          height: '30px',
+          icon: '../imgs/marker.gif',
+        }}
+.
+.
+.
+</Marker>)}
+        {Markerposition && <Marker position={{lat:Markerposition.lat, lng:Markerposition.lng}}/>}
+.
+.
+.
+.
+.
+.
+ const onLoad = (marker,polyline,drawingManager) => {
+    // console.log("marker: ", marker);
+    // console.log("polyline: ",polyline);
+    // console.log("drawingManager: ", drawingManager);
+.
+.
+.
+const path = [];
+  state_places.forEach(d => {
+    let lat = d.lat
+    let lng = d.lng
+    path.push({lat,lng})
+  });
+
+const optionsPolyline = {
+    clickable: false,
+    draggable: false,
+    editable: false,
+    visible: true,
+    radius: 30000,
+    paths:path,
+    zIndex: 1
+};
+  const onPolylineComplete = polyline => {
+    console.log(polyline);
+  }
+.
+.
+.
+<Polyline 
+        onLoad={onLoad} 
+        path={path} 
+        optionsPolyline={optionsPolyline}
+        options={{
+          strokeColor: 'yellow',
+          strokeWeight: 5,
+          fillColor: 'yellow',
+          fillOpacity: 0.35,
+        }}
+/>
+.
+.
+.
+<DrawingManager 
+        onLoad={onLoad}
+        onPolygonComplete={onPolylineComplete}
+/>
+.
+.
+.
+
+```
+<br/>
+
 ## 마커
 ![마커](https://github.com/hanyoko/THENADLEE/assets/119985173/215e6368-75ed-412f-8ea4-80acfd944c65)
+> - 지도 상단에 위치한 마커 모양의 버튼을 누르고, 원하는 곳에 마우스 클릭을 하게 되면 해당 좌표에 마커가 찍히게 됩니다.
+<br/>
 
 ## 선 그리기
 ![선 그리기](https://github.com/hanyoko/THENADLEE/assets/119985173/9bf9f43e-bcff-44b1-94bf-24318d61eec2)
+> - 선 모양의 버튼을 클릭하고 원하는 곳에 클릭을 반복하면, 검정색의 선이 이어집니다.
+<br/>
 
 ## 네모
 ![네모](https://github.com/hanyoko/THENADLEE/assets/119985173/7918c818-01fb-4392-a554-fc11dcc0c2d2)
+> - 네모 모양의 버튼을 클릭하고 원하는 구역에 클릭 후 드래그하면, 투명한 네모 구역이 설정됩니다.
+<br/>
 
-## 동그라미
+## 원
 ![동그라미](https://github.com/hanyoko/THENADLEE/assets/119985173/399af287-1e03-4a46-b7ac-a25e1802721f)
+> - 원 모양의 버튼을 클릭하고 원하는 구역에 클릭 후 드래그하면, 투명한 원형 구역이 설정됩니다.
+<br/>
 
 ## 선으로 도형 만들기
 ![선으로 도형 만들기](https://github.com/hanyoko/THENADLEE/assets/119985173/5cf31e81-e532-44b5-a6a0-6780eadb4a11)
+> - 꺾인 선 모양의 버튼을 클릭하고 원하는 곳에 클릭하면, 이어지는 선이 생성됩니다.
+> - 생성된 선을 개방된 곳 없이 이어주면 도형으로 생성됩니다.
+<br/>
+
+# Search Box - 자동완성 기능
+![자동완성 기능](https://github.com/hanyoko/THENADLEE/assets/119985173/248e18c1-4e48-4310-afda-f1dd6ed7b995)
+```js
+.
+.
+.
+    constructor (props) {
+      super(props)
+  
+      this.autocomplete = null
+  
+      this.onLoad = this.onLoad.bind(this)
+      this.onPlaceChanged = this.onPlaceChanged.bind(this)
+    }
+  
+    onLoad (autocomplete) {
+      console.log('autocomplete: ', autocomplete)
+      this.autocomplete = autocomplete
+    }
+  
+    onPlaceChanged (map) {
+      if (this.autocomplete !== null) {
+        let serachpoint =  (this.autocomplete.getPlace().geometry.location)
+        map.panTo({lat:serachpoint.lat(),lng:serachpoint.lng()})
+      } else {
+        console.log('Autocomplete is not loaded yet!')
+      }
+    }
+render () {
+      const {map} = this.props
+      return (
+        <Autocomplete
+          onLoad={this.onLoad}
+          onPlaceChanged={()=>this.onPlaceChanged(map)}
+        >
+.
+.
+.
+```
+> - 자동 완성은 `Maps JavaScript API`에 포함되어 있는 장소 라이브러리의 기능입니다.
+> - 자동 완성을 사용하여 애플리케이션에 Google 지도 검색창의 검색 전 입력 기능을 제공할 수 있습니다.
+> - 웹페이지에 텍스트 입력란을 추가하고 해당 입력란의 문자 입력을 모니터링합니다. 
+> - 사용자가 텍스트를 입력함에 따라 자동 완성이 드롭다운 선택 목록 형식으로 장소 예상 검색어를 반환합니다. 
+> - 사용자가 목록에서 장소를 선택하면 장소에 대한 정보가 자동 완성 객체에 반환되며 애플리케이션에서 정보를 가져올 수 있습니다.
+> - 또한, `Search Box` 기능에 `panTo` 기능을 활용하여 검색된 지역을 클릭하면 해당 지역으로 지도가 움직이도록 구현했습니다.
+<br/>
 
 # Footer
+> - `Google Map` 에서 제공되는 기능입니다. 
+<br/>
 
-## 자동완성 기능
-![자동완성 기능](https://github.com/hanyoko/THENADLEE/assets/119985173/248e18c1-4e48-4310-afda-f1dd6ed7b995)
-
-## Footer 단축키
+## 단축키
 ![Footer 단축키](https://github.com/hanyoko/THENADLEE/assets/119985173/32b96ae7-eb86-4c00-86c1-58d8e16b03cb)
+> - 지도를 사용하기 위한 간단한 단축키 기능을 볼 수 있습니다.
+<br/>
 
-## Footer 이용약관
+## 이용약관
 ![Footer 이용약관](https://github.com/hanyoko/THENADLEE/assets/119985173/6a41b373-463a-457d-b011-6a2415c068c2)
-
-## Footer 지도 오류
-![Footer 지도 오류](https://github.com/hanyoko/THENADLEE/assets/119985173/a9f7da42-6f4d-4f1a-ad99-d407473d0a12)
+> - `Google Map`의 이용약관을 확인할 수 있고, `Google Map`에 대한 설명을 참고할 수 있습니다. 
+<br/>
